@@ -17,11 +17,16 @@
   - `source/python-tutorials/` → `/python-tutorials/`：Python 教程专栏（3 篇，现代核心 / uv & asyncio / FastAPI & Pydantic）
   - `source/python-ai-practice/` → `/python-ai-practice/`：Python AI 实践专栏（3 篇，LLM SDK / 手写混合 RAG / 可控 Agent & Eval）
   - `source/pg-tutorials/` → `/pg-tutorials/`：PostgreSQL 数据库教程专栏（3 篇，高效 SQL & 窗口函数 / 索引 EXPLAIN MVCC / JSONB & pgvector）
-  - `source/ai-news/` → `/ai-news/`：AI 热点大事件专栏（首期 `2026-11-27`）
+  - `source/ai-news/` → `/ai-news/`：AI 热点大事件专栏（已发 2 期：`2026-11-27`、`2026-12-01`）
   - `scripts/column-tags.js`：Hexo 双语标签（`zh` / `en`）与提示框（`callout`）插件
   - `scripts/node-compat-generate.js`：Hexo 3.7.1 在 Node 14+/22 下修复 0 字节输出 bug 的构建器
 
 ## 2. 已完成里程碑
+
+### Phase 3.1（2026-12-01）：发布 AI 热点大事件第 002 期（`2026-12-01`）
+- [x] 实时检索核验 2026-11-29 至 12-01 全球一手重磅 AI 事件（AWS re:Invent 2026 Project C2 & Kiro Crews、Amazon Trainium4 外销、NVIDIA 以色列 20 万+ GPU AI 工厂、Antigravity CLI 4× 自定义配额与 Cursor 多人云端 Agent、CIRG 密码学审查组 & UK AISI 安全预警、国内 OPC 一人公司热潮等）
+- [x] 绘制专属 4 象限暗色雷达图 `news-2026-12-01-radar.svg` 并发布 `source/ai-news/2026-12-01/index.md`
+- [x] 全量构建验证并推送 `hexo` & `master` 上线
 
 ### Phase 3（2026-11-27）：新增双轨专栏《Agent 实战项目工坊》（`/agent-projects/`）
 - [x] 通过 `/grill-me` 对齐双轨架构、三工具对照视角（`agy` / `claude` / `codex`）与 3 大实战选题
