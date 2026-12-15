@@ -12,7 +12,7 @@ tags: [Flutter, macOS, Xcode, Android]
 ---
 
 {% callout info "验证环境 / Reference setup" %}
-Apple Silicon · macOS 15.3 · Flutter 3.32.7 stable · Dart 3.8.1 · Xcode 16.4 · CocoaPods 1.16.2
+Apple Silicon · macOS 15.3 · Flutter 3.50.3 stable · Dart 3.14.3 · Xcode 16.4 · CocoaPods 1.16.2
 {% endcallout %}
 
 {% zh %}
@@ -110,10 +110,33 @@ Use `flutter run -d macos` for desktop, or pass the simulator ID from `flutter d
 ## 4. 按需添加 Android / Android setup
 
 {% zh %}
-如果目标是 Android，在 Android Studio 的 SDK Manager 确认 SDK 路径。在 SDK Platforms 安装项目 compileSdk 对应的平台，本示例使用 API 35。在 SDK Tools 里勾选 Build-Tools、Platform-Tools 和 Command-line Tools。使用虚拟机时还需 Emulator 和匹配芯片的系统镜像。
+如果目标是 Android，在 Android Studio 的 SDK Manager 确认 SDK 路径。在 SDK Platforms 安装项目 compileSdk 对应的平台，Flutter 3.50.3 的示例使用 API 36。在 SDK Tools 里勾选 Build-Tools、Platform-Tools 和 Command-line Tools。使用虚拟机时还需 Emulator 和匹配芯片的系统镜像。
 {% endzh %}
 {% en %}
-For Android, check the SDK location in Android Studio’s SDK Manager. Install the platform matching the project’s compileSdk, API 35 for this example. Add Build-Tools, Platform-Tools and Command-line Tools. For virtual devices, add the emulator and a system image for your CPU.
+For Android, check the SDK location in Android Studio’s SDK Manager. Install the platform matching the project’s compileSdk, API 36 for our Flutter 3.50.3 project. Add Build-Tools, Platform-Tools and Command-line Tools. For virtual devices, add the emulator and a system image for your CPU.
+{% enden %}
+
+{% zh %}
+用 VS Code 也能完成整个构建。先从 [Android 开发者网站](https://developer.android.com/studio#command-tools)下载 Command-line Tools，把解压目录内的 bin、lib 和 source.properties 放进下面的 latest 目录。本例在 Mac 上安装了 JDK 21。如果项目需要其他版本，先核对 Gradle 与 JDK 的兼容性。下面的 JDK 设置会作用于这台机器的 Flutter 项目。
+{% endzh %}
+{% en %}
+You can build from VS Code with the [Android command-line tools](https://developer.android.com/studio#command-tools). Place the extracted bin, lib and source.properties inside the latest directory below. This example assumes JDK 21 is installed. Check compatibility with your Gradle version first, since the Flutter JDK setting applies across projects.
+{% enden %}
+
+```bash
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+flutter config --jdk-dir "$JAVA_HOME"
+sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+sdkmanager --list_installed
+```
+
+{% zh %}
+按提示逐项阅读许可。用 Android Studio 安装过对应组件的读者可直接从下面这一步开始。若只安装标准 SDK，doctor 可能仍提示有可选许可未接受。先看具体组件，再判断是否需要它。
+{% endzh %}
+{% en %}
+Review the terms for each requested package. If Android Studio installed these components, start below. A standard SDK install can still leave optional licenses pending in doctor. Check which packages you need before accepting more terms.
 {% enden %}
 
 ```bash
