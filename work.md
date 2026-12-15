@@ -68,3 +68,8 @@
   2. 核验 `public/` 无 0 字节文件且 `git status --short source/_posts/` 为空
   3. 源码提交并 `git push origin hexo`
   4. 将 `public/` 内容提交推送到 `origin/master`（保留 `.nojekyll`）并校验线上 HTTP 200
+
+## 2026-12-15 · Flutter 专栏
+计划在首页和专栏总览添加入口，编写 macOS 环境搭建和 Dart 练习两篇双语教程，验证示例、构建和线上页面。
+
+已完成首页、聚合页、专栏封面和两篇双语文章。使用 Node 16.20.2 构建 196 个非空文件，验证双语段落、互链、Flutter 三平台构建与 Dart 五项断言。保留历史随笔与旧站点地图条目。

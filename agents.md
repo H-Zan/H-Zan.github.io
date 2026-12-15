@@ -8,7 +8,7 @@
 1. **严禁改动历史随笔**：不得编辑、重命名或删除 `source/_posts/` 下既有文件。
 2. **专栏架构与随笔隔离**：
    - 全站专栏聚合页：`source/columns/index.md`（`layout: columns_overview`）。
-   - 现有 7 大专栏：`ai-tutorials`（四级体系）、`ai-news`（日报）、`agent-playbook`、`agent-projects`（双轨 12 篇：速通+分步）、`python-tutorials`、`python-ai-practice`、`pg-tutorials`。
+   - 现有 8 大专栏：`flutter`、`ai-tutorials`（四级体系）、`ai-news`（日报）、`agent-playbook`、`agent-projects`（双轨 12 篇：速通+分步）、`python-tutorials`、`python-ai-practice`、`pg-tutorials`。
    - 新增常规专栏复用 `layout: column_hub`，在 `themes/cactus-dark/layout/column_article.ejs` 的 `columnMeta`、`columns_overview.ejs` 和 `index.ejs` 注册即可。
    - 专栏文章放 `source/<column>/<slug>/index.md`（`layout: column_article`、`column: <id>`、`order: <数字>`）。
 3. **内容与排版规范**：
@@ -23,3 +23,5 @@
 - **Node 14+ 兼容**：Hexo 3.7.1 原生 `CacheStream.destroy()` 在 Node 14+ 会把生成产物清空为 0 字节；已由 `scripts/node-compat-generate.js` 永久修复，直接跑 `./node_modules/.bin/hexo clean && ./node_modules/.bin/hexo generate` 即可。
 - **Nunjucks 避坑**：Markdown 正文或行内代码中避免连续 `{{` / `}}`（JSON 嵌套末尾写成 `} }`），避免在标签内误写未闭合的多重反引号围栏。
 - **发布上线**：源码推送至 `origin/hexo`，构建产物 `public/` 推送至 `origin/master`，保持 GitHub Pages 源指向 `master /`。
+
+- **本机构建**：旧版 hexo-front-matter 使用 util.isDate，Node 24 下会报错。用 Node 16.20.2 和 TZ=UTC 构建可保留历史日期。
