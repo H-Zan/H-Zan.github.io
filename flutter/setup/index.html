@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="description" content="📌验证环境 / Reference setupApple Silicon · macOS 15.3 · Flutter 3.32.7 stable · Dart 3.8.1 · Xcode 16.4 · CocoaPods 1.16.2  中文第一次装 Flutter，我建议先在 Chrome 里点一下计数器的加号。看到数字从 0 变为 1，就知道 SDK、依赖和界面事件都能工作。接着只检查你要">
+<meta name="keywords" content="Flutter,macOS,Xcode,Android">
+<meta property="og:type" content="website">
+<meta property="og:title" content="在 Mac 上配置 Flutter：从检查 PATH 到构建第一个应用">
+<meta property="og:url" content="https://h-zan.github.io/flutter/setup/index.html">
+<meta property="og:site_name" content="HuZan">
+<meta property="og:description" content="📌验证环境 / Reference setupApple Silicon · macOS 15.3 · Flutter 3.32.7 stable · Dart 3.8.1 · Xcode 16.4 · CocoaPods 1.16.2  中文第一次装 Flutter，我建议先在 Chrome 里点一下计数器的加号。看到数字从 0 变为 1，就知道 SDK、依赖和界面事件都能工作。接着只检查你要">
+<meta property="og:locale" content="default">
+<meta property="og:updated_time" content="2026-12-15T02:06:11.143Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="在 Mac 上配置 Flutter：从检查 PATH 到构建第一个应用">
+<meta name="twitter:description" content="📌验证环境 / Reference setupApple Silicon · macOS 15.3 · Flutter 3.32.7 stable · Dart 3.8.1 · Xcode 16.4 · CocoaPods 1.16.2  中文第一次装 Flutter，我建议先在 Chrome 里点一下计数器的加号。看到数字从 0 变为 1，就知道 SDK、依赖和界面事件都能工作。接着只检查你要">
+    
+    
+        
+          
+              <link rel="shortcut icon" href="/images/favicon.ico">
+          
+        
+        
+          
+            <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+          
+        
+        
+          
+            <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+          
+        
+    
+    <!-- title -->
+    <title>在 Mac 上配置 Flutter：从检查 PATH 到构建第一个应用</title>
+    <!-- styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- rss -->
+    
+    
+</head>
+
+<body>
+    
+    
+    <div class="content index column-wide mx-auto px2 my4">
+        
+          <header id="header">
+  <a href="/">
+  
+    
+      <div id="logo" style="background-image: url(/images/logo.png);"></div>
+    
+  
+    <div id="title">
+      <h1>HuZan</h1>
+    </div>
+  </a>
+  <div id="nav">
+    <ul>
+      <li class="icon">
+        <a href="#"><i class="fa fa-bars fa-2x"></i></a>
+      </li>
+       
+        <li><a href="/">Home</a></li>
+       
+        <li><a href="/columns/">Columns</a></li>
+       
+        <li><a href="/ai-tutorials/">AI Tutorials</a></li>
+       
+        <li><a href="/agent-playbook/">Agent Tips</a></li>
+       
+        <li><a href="/ai-news/">AI News</a></li>
+       
+        <li><a href="/archives/">Writing</a></li>
+       
+        <li><a href="/about/">About</a></li>
+      
+    </ul>
+  </div>
+</header>
+
+        
+        
+
+<article class="column-article lang-mode-both" id="column-article-root" itemscope itemtype="http://schema.org/TechArticle">
+  <nav class="col-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">/</span>
+    <a href="/columns/">Columns</a>
+    <span class="sep">/</span>
+    <a href="/flutter/">Flutter 专栏</a>
+    
+  </nav>
+
+  <header class="col-article-header">
+    <div class="col-article-badges">
+      
+        <span class="level-badge level-cyan">FLUTTER</span>
+      
+      
+        <span class="col-code-pill">FL-01</span>
+      
+      
+        <span class="col-meta-item">⏱ 6 min</span>
+      
+      
+        <time class="col-meta-item" datetime="2026-12-15T10:01:00.000Z">📅 2026-12-15</time>
+      
+    </div>
+
+    <h1 class="col-article-title" itemprop="headline">在 Mac 上配置 Flutter：从检查 PATH 到构建第一个应用</h1>
+    
+      <p class="col-article-title-en">Flutter on macOS: From PATH to Your First Build</p>
+    
+
+    
+      <div class="col-article-tags">
+        
+          <span class="col-tag">#Flutter</span>
+        
+          <span class="col-tag">#macOS</span>
+        
+          <span class="col-tag">#Xcode</span>
+        
+          <span class="col-tag">#Android</span>
+        
+      </div>
+    
+
+    <div class="lang-toolbar" role="group" aria-label="Language display mode">
+      <span class="lang-toolbar-label">🌐 阅读模式 / View Mode:</span>
+      <button type="button" class="lang-btn active" data-mode="both">中英对照 Bilingual</button>
+      <button type="button" class="lang-btn" data-mode="zh">仅中文 ZH</button>
+      <button type="button" class="lang-btn" data-mode="en">English Only</button>
+    </div>
+  </header>
+
+  
+    <details class="col-toc-box" open>
+      <summary>📑 目录 / Table of Contents</summary>
+      <div class="col-toc-inner">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-_确认终端使用哪套_SDK_/_Locate_the_SDK"><span class="toc-text">1. 确认终端使用哪套 SDK / Locate the SDK</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-_第一次运行_/_First_run"><span class="toc-text">2. 第一次运行 / First run</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-_接入_Apple_平台_/_Apple_targets"><span class="toc-text">3. 接入 Apple 平台 / Apple targets</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-_按需添加_Android_/_Android_setup"><span class="toc-text">4. 按需添加 Android / Android setup</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-_在哪一步停下来的？_/_Troubleshooting"><span class="toc-text">5. 在哪一步停下来的？ / Troubleshooting</span></a></li></ol>
+      </div>
+    </details>
+  
+
+  <div class="col-article-body" itemprop="articleBody">
+    <div class="col-callout col-callout-info"><div class="col-callout-title"><span class="col-callout-icon">📌</span>验证环境 / Reference setup</div><div class="col-callout-body"><p>Apple Silicon · macOS 15.3 · Flutter 3.32.7 stable · Dart 3.8.1 · Xcode 16.4 · CocoaPods 1.16.2</p>
+</div></div>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>第一次装 Flutter，我建议先在 Chrome 里点一下计数器的加号。看到数字从 0 变为 1，就知道 SDK、依赖和界面事件都能工作。接着只检查你要发布的平台，这样排查起来更快。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Start with Chrome. When tapping the plus button changes 0 to 1, you have exercised the SDK, dependency resolution and UI events. Then check the toolchain for each platform you plan to ship.</p>
+</div></div>
+<h2 id="1-_确认终端使用哪套_SDK_/_Locate_the_SDK">1. 确认终端使用哪套 SDK / Locate the SDK</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">uname -m</span><br><span class="line"><span class="built_in">command</span> -v git</span><br><span class="line"><span class="built_in">which</span> -a flutter dart</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>如果已经能找到两个命令，先看路径是否来自同一个 Flutter 的 <code>bin</code> 目录。Flutter 自带 Dart。若 Git 缺失，执行 <code>xcode-select --install</code> 后完成系统提示。按<a href="https://docs.flutter.dev/install/manual" target="_blank" rel="noopener">手动安装指南</a>下载 stable 压缩包，<code>arm64</code> 选 Apple Silicon，<code>x86_64</code> 先确认是否在 Rosetta 下运行。把解压后的 flutter 文件夹放到 <code>&quot;$HOME/Tools&quot;</code>，不要覆盖已有项目使用的 SDK。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Check whether both commands come from the same Flutter bin directory. Dart comes with Flutter. If Git is missing, run <code>xcode-select --install</code>. Follow the <a href="https://docs.flutter.dev/install/manual" target="_blank" rel="noopener">manual installation guide</a> for the stable archive matching your Mac. Check for Rosetta if you see x86_64. Place the extracted flutter directory under <code>&quot;$HOME/Tools&quot;</code> without overwriting an existing SDK.</p>
+</div></div>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>使用 zsh 时，如果路径还没配置，把下面一行写入主目录的 <code>.zprofile</code>，按实际目录修改，然后新开终端并重启编辑器。已经在 <code>.zshenv</code> 配过的可以跳过。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>For zsh, add this line to your home directory’s <code>.zprofile</code> if needed. Adapt the path, open a fresh terminal and restart the editor. Skip this if <code>.zshenv</code> already sets the path.</p>
+</div></div>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> PATH=<span class="string">"<span class="variable">$HOME</span>/Tools/flutter/bin:<span class="variable">$PATH</span>"</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">flutter --version</span><br><span class="line">dart --version</span><br><span class="line">flutter doctor -v</span><br><span class="line">flutter devices</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>在 VS Code 扩展面板安装 Flutter，检查 Dart 扩展是否也已启用。打开包含 <code>pubspec.yaml</code> 的项目根目录，右下角可以切换设备。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Install the Flutter extension in VS Code and check that Dart is enabled. Open the folder containing <code>pubspec.yaml</code> and select a device in the status bar.</p>
+</div></div>
+<h2 id="2-_第一次运行_/_First_run">2. 第一次运行 / First run</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">flutter create --platforms=web,macos,ios,android flutter_check</span><br><span class="line"><span class="built_in">cd</span> flutter_check</span><br><span class="line">flutter pub get</span><br><span class="line">flutter analyze</span><br><span class="line">flutter <span class="built_in">test</span></span><br><span class="line">flutter run -d chrome</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>保持终端运行，在 <code>lib/main.dart</code> 中找到计数器上方的提示文字，改成 <code>My first Flutter app</code>，保存后在终端按 <code>r</code> 热重载。数字应该保持不变。按 <code>R</code> 热重启，数字回到 0。按 <code>q</code> 退出，再运行 <code>flutter build web</code>，确认生成 <code>build/web/index.html</code>。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Keep the terminal open. Change the prompt above the counter in <code>lib/main.dart</code> to <code>My first Flutter app</code>, save and press <code>r</code> in the terminal. Hot reload should retain the count. Press <code>R</code> for a hot restart to reset it, then <code>q</code> to exit. Run <code>flutter build web</code> and check for <code>build/web/index.html</code>.</p>
+</div></div>
+<h2 id="3-_接入_Apple_平台_/_Apple_targets">3. 接入 Apple 平台 / Apple targets</h2><div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>安装完整的 Xcode，首次打开时完成组件安装及许可确认。在 Xcode 设置里安装 iOS 模拟器运行时。如果 <code>xcode-select -p</code> 指向 CommandLineTools，可在 Xcode → Settings → Locations 中选择完整 Xcode 的命令行工具。使用原生插件时检查 CocoaPods，缺少时可用 Homebrew 安装 <code>brew install cocoapods</code>。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Install Xcode, finish first launch and add an iOS simulator runtime in Settings. If the developer path points to CommandLineTools, select Xcode in Settings → Locations. Check CocoaPods for native plugins. Homebrew users can install it with <code>brew install cocoapods</code>.</p>
+</div></div>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">xcode-select -p</span><br><span class="line">xcodebuild -version</span><br><span class="line">pod --version</span><br><span class="line">xcrun simctl list runtimes</span><br><span class="line">flutter build macos --debug</span><br><span class="line">flutter build ios --simulator --debug</span><br><span class="line">open -a Simulator</span><br><span class="line">flutter devices</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>用 <code>flutter run -d macos</code> 启动桌面版。要启动模拟器版，把 <code>flutter devices</code> 中的模拟器 ID 传给 <code>flutter run -d</code>。模拟器构建无需真机签名。真机调试还要在 Xcode 配置开发团队、信任设备并按提示开启开发者模式。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Use <code>flutter run -d macos</code> for desktop, or pass the simulator ID from <code>flutter devices</code> to <code>flutter run -d</code>. Simulator builds skip device signing. Physical devices require a development team, device trust and Developer Mode when prompted.</p>
+</div></div>
+<h2 id="4-_按需添加_Android_/_Android_setup">4. 按需添加 Android / Android setup</h2><div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>如果目标是 Android，在 Android Studio 的 SDK Manager 确认 SDK 路径。在 SDK Platforms 安装项目 compileSdk 对应的平台，本示例使用 API 35。在 SDK Tools 里勾选 Build-Tools、Platform-Tools 和 Command-line Tools。使用虚拟机时还需 Emulator 和匹配芯片的系统镜像。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>For Android, check the SDK location in Android Studio’s SDK Manager. Install the platform matching the project’s compileSdk, API 35 for this example. Add Build-Tools, Platform-Tools and Command-line Tools. For virtual devices, add the emulator and a system image for your CPU.</p>
+</div></div>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">flutter config --android-sdk <span class="string">"<span class="variable">$HOME</span>/Library/Android/sdk"</span></span><br><span class="line">flutter doctor --android-licenses</span><br><span class="line">flutter doctor -v</span><br><span class="line">flutter build apk --debug</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>第一行按 SDK Manager 显示的位置调整。阅读并确认你同意的许可条款。构建成功后可在 <code>build/app/outputs/flutter-apk/</code> 找到调试包。要交互调试，从 Device Manager 启动虚拟机，再用 <code>flutter devices</code> 确认设备已连接。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Adjust the SDK path to match SDK Manager. Review the licenses and accept those you agree to. Look for the debug APK in <code>build/app/outputs/flutter-apk/</code>. Start an emulator in Device Manager and confirm it appears in <code>flutter devices</code> for interactive debugging.</p>
+</div></div>
+<h2 id="5-_在哪一步停下来的？_/_Troubleshooting">5. 在哪一步停下来的？ / Troubleshooting</h2><div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p><strong>找不到命令</strong>。在系统终端和编辑器终端分别运行 <code>which -a flutter dart</code>。如果结果不同，先重启编辑器，再核对 VS Code 的 <code>dart.flutterSdkPath</code> 是否指向旧目录。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p><strong>Missing command.</strong> Compare <code>which -a flutter dart</code> in both terminals. Restart the editor and check for an outdated <code>dart.flutterSdkPath</code> setting.</p>
+</div></div>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p><strong>CocoaPods 提示编码异常</strong>。先执行 <code>locale</code>。如果终端没有使用 UTF-8，试运行 <code>export LANG=en_US.UTF-8</code> 后再执行 <code>pod --version</code>。有效时再写入 shell 配置。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p><strong>CocoaPods encoding warning.</strong> Check <code>locale</code>. If necessary, try <code>export LANG=en_US.UTF-8</code> and rerun <code>pod --version</code> before persisting the change.</p>
+</div></div>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p><strong>依赖能下载，调试却连不上</strong>。使用代理时，在现有 <code>NO_PROXY</code> 和 <code>no_proxy</code> 列表中保留原值并补上 <code>localhost,127.0.0.1,::1</code>。重开终端后检查 <code>flutter doctor -v</code> 的 Proxy Configuration。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p><strong>Downloads work but debugging fails.</strong> If using a proxy, append <code>localhost,127.0.0.1,::1</code> to both proxy bypass lists while preserving existing entries. Reopen the terminal and inspect Proxy Configuration in <code>flutter doctor -v</code>.</p>
+</div></div>
+<p><a href="https://docs.flutter.dev/platform-integration/ios/setup" target="_blank" rel="noopener">Apple 平台 / iOS</a> · <a href="https://docs.flutter.dev/platform-integration/android/setup" target="_blank" rel="noopener">Android</a> · <a href="/flutter/dart/">下一篇 / Next — Dart</a></p>
+
+  </div>
+
+  <footer class="col-article-footer">
+    <div class="col-nav-grid">
+      
+        <a class="col-nav-card col-nav-prev" href="/flutter/">
+          <span class="col-nav-dir">← 返回专栏目录 / Back to Index</span>
+          <span class="col-nav-title">Flutter 专栏</span>
+        </a>
+      
+
+      
+        <a class="col-nav-card col-nav-next" href="/flutter/dart/index.html">
+          <span class="col-nav-dir">下一篇 / Next →</span>
+          <span class="col-nav-title">Dart 入门：用一份学习清单练习空安全、集合和异步</span>
+        </a>
+      
+    </div>
+  </footer>
+</article>
+
+<script>
+(function() {
+  var root = document.getElementById('column-article-root');
+  if (!root) return;
+  var buttons = root.querySelectorAll('.lang-btn');
+  var storageKey = 'hzan_ai_lang_mode';
+
+  function applyMode(mode) {
+    if (mode !== 'both' && mode !== 'zh' && mode !== 'en') mode = 'both';
+    root.classList.remove('lang-mode-both', 'lang-mode-zh', 'lang-mode-en');
+    root.classList.add('lang-mode-' + mode);
+    buttons.forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+    });
+    try { localStorage.setItem(storageKey, mode); } catch (e) {}
+  }
+
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      applyMode(btn.getAttribute('data-mode'));
+    });
+  });
+
+  try {
+    var saved = localStorage.getItem(storageKey);
+    if (saved) applyMode(saved);
+  } catch (e) {}
+})();
+</script>
+
+    </div>
+    
+    <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy; 2026 Zan
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+         
+          <li><a href="/">Home</a></li>
+         
+          <li><a href="/columns/">Columns</a></li>
+         
+          <li><a href="/ai-tutorials/">AI Tutorials</a></li>
+         
+          <li><a href="/agent-playbook/">Agent Tips</a></li>
+         
+          <li><a href="/ai-news/">AI News</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a href="/about/">About</a></li>
+        
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
+<!-- styles -->
+<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="/lib/meslo-LG/styles.css">
+<link rel="stylesheet" href="/lib/justified-gallery/justifiedGallery.min.css">
+
+
+<!-- jquery -->
+<script src="/lib/jquery/jquery.min.js"></script>
+<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
+<script src="/js/main.js"></script>
+<!-- Google Analytics -->
+
+    <script type="text/javascript">
+        (function(i,s,o,g,r,a,m) {i['GoogleAnalyticsObject']=r;i[r]=i[r]||function() {
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-86660611-1', 'auto');
+        ga('send', 'pageview');
+    </script>
+
+<!-- Disqus Comments -->
+
+    <script type="text/javascript">
+        var disqus_shortname = 'huzan';
+
+        (function(){
+            var dsq = document.createElement('script');
+            dsq.type = 'text/javascript';
+            dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        }());
+    </script>
+
+

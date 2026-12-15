@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="description" content="🔑目标 / Goal输入三条任务，输出 1/3 · Dart。清单全做完时显示 All done，没有任务时显示 Empty。 / Turn three tasks into a progress label and handle completed and empty lists.  1. 先写一条任务 / Start with one task中文安装 Flutter 后，终端里已经有 da">
+<meta name="keywords" content="Dart,Flutter,async">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dart 入门：用一份学习清单练习空安全、集合和异步">
+<meta property="og:url" content="https://h-zan.github.io/flutter/dart/index.html">
+<meta property="og:site_name" content="HuZan">
+<meta property="og:description" content="🔑目标 / Goal输入三条任务，输出 1/3 · Dart。清单全做完时显示 All done，没有任务时显示 Empty。 / Turn three tasks into a progress label and handle completed and empty lists.  1. 先写一条任务 / Start with one task中文安装 Flutter 后，终端里已经有 da">
+<meta property="og:locale" content="default">
+<meta property="og:updated_time" content="2026-12-15T02:05:04.796Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dart 入门：用一份学习清单练习空安全、集合和异步">
+<meta name="twitter:description" content="🔑目标 / Goal输入三条任务，输出 1/3 · Dart。清单全做完时显示 All done，没有任务时显示 Empty。 / Turn three tasks into a progress label and handle completed and empty lists.  1. 先写一条任务 / Start with one task中文安装 Flutter 后，终端里已经有 da">
+    
+    
+        
+          
+              <link rel="shortcut icon" href="/images/favicon.ico">
+          
+        
+        
+          
+            <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+          
+        
+        
+          
+            <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+          
+        
+    
+    <!-- title -->
+    <title>Dart 入门：用一份学习清单练习空安全、集合和异步</title>
+    <!-- styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- rss -->
+    
+    
+</head>
+
+<body>
+    
+    
+    <div class="content index column-wide mx-auto px2 my4">
+        
+          <header id="header">
+  <a href="/">
+  
+    
+      <div id="logo" style="background-image: url(/images/logo.png);"></div>
+    
+  
+    <div id="title">
+      <h1>HuZan</h1>
+    </div>
+  </a>
+  <div id="nav">
+    <ul>
+      <li class="icon">
+        <a href="#"><i class="fa fa-bars fa-2x"></i></a>
+      </li>
+       
+        <li><a href="/">Home</a></li>
+       
+        <li><a href="/columns/">Columns</a></li>
+       
+        <li><a href="/ai-tutorials/">AI Tutorials</a></li>
+       
+        <li><a href="/agent-playbook/">Agent Tips</a></li>
+       
+        <li><a href="/ai-news/">AI News</a></li>
+       
+        <li><a href="/archives/">Writing</a></li>
+       
+        <li><a href="/about/">About</a></li>
+      
+    </ul>
+  </div>
+</header>
+
+        
+        
+
+<article class="column-article lang-mode-both" id="column-article-root" itemscope itemtype="http://schema.org/TechArticle">
+  <nav class="col-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep">/</span>
+    <a href="/columns/">Columns</a>
+    <span class="sep">/</span>
+    <a href="/flutter/">Flutter 专栏</a>
+    
+  </nav>
+
+  <header class="col-article-header">
+    <div class="col-article-badges">
+      
+        <span class="level-badge level-cyan">FLUTTER</span>
+      
+      
+        <span class="col-code-pill">FL-02</span>
+      
+      
+        <span class="col-meta-item">⏱ 7 min</span>
+      
+      
+        <time class="col-meta-item" datetime="2026-12-15T10:02:00.000Z">📅 2026-12-15</time>
+      
+    </div>
+
+    <h1 class="col-article-title" itemprop="headline">Dart 入门：用一份学习清单练习空安全、集合和异步</h1>
+    
+      <p class="col-article-title-en">Learn Dart by Building a Study Checklist</p>
+    
+
+    
+      <div class="col-article-tags">
+        
+          <span class="col-tag">#Dart</span>
+        
+          <span class="col-tag">#Flutter</span>
+        
+          <span class="col-tag">#async</span>
+        
+      </div>
+    
+
+    <div class="lang-toolbar" role="group" aria-label="Language display mode">
+      <span class="lang-toolbar-label">🌐 阅读模式 / View Mode:</span>
+      <button type="button" class="lang-btn active" data-mode="both">中英对照 Bilingual</button>
+      <button type="button" class="lang-btn" data-mode="zh">仅中文 ZH</button>
+      <button type="button" class="lang-btn" data-mode="en">English Only</button>
+    </div>
+  </header>
+
+  
+    <details class="col-toc-box" open>
+      <summary>📑 目录 / Table of Contents</summary>
+      <div class="col-toc-inner">
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-_先写一条任务_/_Start_with_one_task"><span class="toc-text">1. 先写一条任务 / Start with one task</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-_把任务和统计分开_/_Model_and_count"><span class="toc-text">2. 把任务和统计分开 / Model and count</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-_观察等待与失败_/_Follow_the_asynchronous_path"><span class="toc-text">3. 观察等待与失败 / Follow the asynchronous path</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-_用边界条件检查结果_/_Test_the_edge_cases"><span class="toc-text">4. 用边界条件检查结果 / Test the edge cases</span></a></li></ol>
+      </div>
+    </details>
+  
+
+  <div class="col-article-body" itemprop="articleBody">
+    <div class="col-callout col-callout-key"><div class="col-callout-title"><span class="col-callout-icon">🔑</span>目标 / Goal</div><div class="col-callout-body"><p>输入三条任务，输出 <code>1/3 · Dart</code>。清单全做完时显示 <code>All done</code>，没有任务时显示 <code>Empty</code>。 / Turn three tasks into a progress label and handle completed and empty lists.</p>
+</div></div>
+<h2 id="1-_先写一条任务_/_Start_with_one_task">1. 先写一条任务 / Start with one task</h2><div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>安装 Flutter 后，终端里已经有 <code>dart</code>。新建一个空目录，把下面的代码保存为 <code>study.dart</code>，执行 <code>dart run study.dart</code>。入口函数 <code>main</code> 会打印 <code>Dart</code>。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>With Flutter on your path, save this snippet as <code>study.dart</code> in an empty directory and run <code>dart run study.dart</code>. Execution starts in <code>main</code> and prints <code>Dart</code>.</p>
+</div></div>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">void</span> main() &#123;</span><br><span class="line">  <span class="keyword">const</span> fallback = <span class="string">'Untitled'</span>;</span><br><span class="line">  <span class="keyword">final</span> names = &lt;<span class="built_in">String</span>, <span class="built_in">String</span>&gt;&#123;<span class="string">'next'</span>: <span class="string">' Dart '</span>&#125;;</span><br><span class="line">  <span class="built_in">String</span>? raw = names[<span class="string">'next'</span>];</span><br><span class="line">  <span class="keyword">var</span> title = raw?.trim() ?? fallback;</span><br><span class="line">  <span class="keyword">if</span> (title.isEmpty) title = fallback;</span><br><span class="line">  <span class="built_in">print</span>(title);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p><code>const</code> 要求编译时能确定值。<code>final</code> 只允许给变量赋值一次，仍可以往这个 Map 添加键。<code>var</code> 让编译器推断类型，这里的 <code>title</code> 推断为 <code>String</code>，后面可以改成另一个字符串。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>A <code>const</code> value must be known at compile time. A <code>final</code> variable cannot be reassigned, though this map still permits new entries. With <code>var</code>, Dart infers <code>String</code> for <code>title</code> and permits another string assignment.</p>
+</div></div>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>把键换成 <code>&#39;missing&#39;</code>，Map 查找会返回 <code>null</code>。<code>String?</code> 表示值可以缺失，<code>?.</code> 在值缺失时跳过方法调用，<code>??</code> 提供默认值。再试试三个空格，去掉首尾空白后得到空字符串，只有最后的 <code>isEmpty</code> 检查能处理它。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Look up <code>&#39;missing&#39;</code> to get <code>null</code>. The question mark allows absence, <code>?.</code> skips the call on null, and <code>??</code> supplies a fallback. Try three spaces next. Trimming produces an empty string, which only the <code>isEmpty</code> check catches.</p>
+</div></div>
+<h2 id="2-_把任务和统计分开_/_Model_and_count">2. 把任务和统计分开 / Model and count</h2><div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>用下面的完整程序替换文件内容。<code>Task</code> 管一条任务，<code>progress</code> 只计算文字，<code>loadTasks</code> 模拟一次读取。这样即使手机离线，也能单独测试进度计算。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Replace the file with this complete program. A <code>Task</code> holds one item, <code>progress</code> computes the label, and <code>loadTasks</code> simulates reading data. You can test the calculation offline.</p>
+</div></div>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Task</span> </span>&#123;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">String</span>? title;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">bool</span> done;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">const</span> Task(<span class="keyword">this</span>.title, &#123;<span class="keyword">this</span>.done = <span class="keyword">false</span>&#125;);</span><br><span class="line"></span><br><span class="line">  <span class="built_in">String</span> <span class="keyword">get</span> label &#123;</span><br><span class="line">    <span class="keyword">final</span> text = title?.trim() ?? <span class="string">''</span>;</span><br><span class="line">    <span class="keyword">return</span> text.isEmpty ? <span class="string">'Untitled'</span> : text;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="built_in">String</span> progress(<span class="built_in">List</span>&lt;Task&gt; tasks) &#123;</span><br><span class="line">  <span class="keyword">if</span> (tasks.isEmpty) <span class="keyword">return</span> <span class="string">'Empty'</span>;</span><br><span class="line">  <span class="keyword">final</span> pending = tasks.where((t) =&gt; !t.done).toList();</span><br><span class="line">  <span class="keyword">final</span> count = tasks.length - pending.length;</span><br><span class="line">  <span class="keyword">final</span> next = pending.isEmpty ? <span class="string">'All done'</span> : pending.first.label;</span><br><span class="line">  <span class="keyword">return</span> <span class="string">'$count/<span class="subst">$&#123;tasks.length&#125;</span> · $next'</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">Future&lt;<span class="built_in">List</span>&lt;Task&gt;&gt; loadTasks(&#123;<span class="built_in">bool</span> fail = <span class="keyword">false</span>&#125;) <span class="keyword">async</span> &#123;</span><br><span class="line">  <span class="keyword">await</span> Future&lt;<span class="keyword">void</span>&gt;.delayed(<span class="keyword">const</span> <span class="built_in">Duration</span>(milliseconds: <span class="number">200</span>));</span><br><span class="line">  <span class="keyword">if</span> (fail) <span class="keyword">throw</span> StateError(<span class="string">'Offline'</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">const</span> [</span><br><span class="line">    Task(<span class="string">'SDK'</span>, done: <span class="keyword">true</span>),</span><br><span class="line">    Task(<span class="string">' Dart '</span>),</span><br><span class="line">    Task(<span class="string">'UI'</span>),</span><br><span class="line">  ];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">Future&lt;<span class="keyword">void</span>&gt; main() <span class="keyword">async</span> &#123;</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">final</span> tasks = <span class="keyword">await</span> loadTasks();</span><br><span class="line">    <span class="built_in">print</span>(progress(tasks));</span><br><span class="line">  &#125; on StateError <span class="keyword">catch</span> (error) &#123;</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">'Retry: <span class="subst">$&#123;error.message&#125;</span>'</span>);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p><code>this.title</code> 按位置传参，<code>done</code> 是带默认值的命名参数。<code>label</code> 是 getter，调用时写 <code>task.label</code>。字段都是 <code>final</code>，要标记任务完成，可以用 <code>Task(old.title, done: true)</code> 创建替代对象。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>The title is positional. The named parameter <code>done</code> defaults to false. Read the getter as <code>task.label</code>. The fields are final, so create a replacement with <code>Task(old.title, done: true)</code> to mark an item complete.</p>
+</div></div>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p><code>where</code> 会在遍历时筛选，箭头函数对每个任务返回一个布尔值。这里用 <code>toList()</code> 保存筛选结果，因为后面既要看数量又要取第一项。先判断 <code>isEmpty</code>，否则全部完成时读取 <code>first</code> 会抛出异常。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>The arrow function tells <code>where</code> which tasks to keep. Filtering is lazy. Collect the results once with <code>toList()</code> for counting and reading the first item. Guard <code>first</code> when every task is complete.</p>
+</div></div>
+<h2 id="3-_观察等待与失败_/_Follow_the_asynchronous_path">3. 观察等待与失败 / Follow the asynchronous path</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">dart format study.dart</span><br><span class="line">dart analyze study.dart</span><br><span class="line">dart run study.dart</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p><code>Future&lt;List&lt;Task&gt;&gt;</code> 表示将来可能拿到一个任务列表，也可能收到错误。<code>await</code> 暂停当前函数，期间事件循环可以处理其他工作。把 <code>main</code> 里的调用改成 <code>await loadTasks(fail: true)</code>，输出就会变成 <code>Retry: Offline</code>。这里仅捕获示例主动抛出的 <code>StateError</code>。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>The future can complete with a list or an error. Awaiting it suspends this function while the event loop handles other work. Change the call in <code>main</code> to <code>await loadTasks(fail: true)</code> to print <code>Retry: Offline</code>. The handler catches the deliberate <code>StateError</code>.</p>
+</div></div>
+<h2 id="4-_用边界条件检查结果_/_Test_the_edge_cases">4. 用边界条件检查结果 / Test the edge cases</h2><div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>在同一目录新建 <code>check.dart</code>。执行 <code>dart --enable-asserts run check.dart</code>，让每个断言都参与运行。把任一预期数字改错，观察报错位置。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Save this as <code>check.dart</code> alongside the program. Run <code>dart --enable-asserts run check.dart</code> with assertions enabled. Change an expected number to see which line fails.</p>
+</div></div>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> <span class="string">'study.dart'</span> show Task, progress;</span><br><span class="line"></span><br><span class="line"><span class="keyword">void</span> main() &#123;</span><br><span class="line">  <span class="keyword">assert</span>(progress([]) == <span class="string">'Empty'</span>);</span><br><span class="line">  <span class="keyword">assert</span>(progress([Task(<span class="keyword">null</span>)]) == <span class="string">'0/1 · Untitled'</span>);</span><br><span class="line">  <span class="keyword">assert</span>(progress([Task(<span class="string">'  '</span>)]) == <span class="string">'0/1 · Untitled'</span>);</span><br><span class="line">  <span class="keyword">assert</span>(progress([Task(<span class="string">'UI'</span>, done: <span class="keyword">true</span>)]) == <span class="string">'1/1 · All done'</span>);</span><br><span class="line">  <span class="keyword">assert</span>(progress([Task(<span class="string">' Dart '</span>), Task(<span class="string">'UI'</span>)]) == <span class="string">'0/2 · Dart'</span>);</span><br><span class="line">  <span class="built_in">print</span>(<span class="string">'5 checks passed'</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<div class="col-callout col-callout-tip"><div class="col-callout-title"><span class="col-callout-icon">💡</span>接入 Flutter / Try it in Flutter</div><div class="col-callout-body"><p>把 <code>study.dart</code> 放进 Flutter 项目的 <code>lib/</code>，在 <code>main.dart</code> 中写 <code>import &#39;study.dart&#39; show Task, progress;</code>。用下面的组件替换计数器页面显示数字的 <code>Text</code>。 / Copy the file into <code>lib/</code>, import the two names in <code>main.dart</code>, and replace the counter text with this widget.</p>
+</div></div>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Text(progress(<span class="keyword">const</span> [Task(<span class="string">'SDK'</span>, done: <span class="keyword">true</span>), Task(<span class="string">'Dart'</span>)]))</span><br></pre></td></tr></table></figure>
+<div class="bi-block bi-zh" data-lang="zh"><span class="bi-badge">中文</span><div class="bi-body"><p>这时界面应显示 <code>1/2 · Dart</code>。下一步可以把列表放进 State，点击时在 <code>setState</code> 中替换一项，让 Flutter 重新计算文本。原来的计数器测试也要跟着换成清单断言。</p>
+</div></div>
+<div class="bi-block bi-en" data-lang="en"><span class="bi-badge">EN</span><div class="bi-body"><p>Expect <code>1/2 · Dart</code>. Next, store the list in State and replace an item inside <code>setState</code> on tap. Update the original counter test to check the new label.</p>
+</div></div>
+<p><a href="/flutter/setup/">环境配置 / Setup</a> · <a href="https://dart.dev/null-safety/understanding-null-safety" target="_blank" rel="noopener">Dart 空安全 / Null safety</a> · <a href="https://dart.dev/language/async" target="_blank" rel="noopener">异步 / Asynchrony</a></p>
+
+  </div>
+
+  <footer class="col-article-footer">
+    <div class="col-nav-grid">
+      
+        <a class="col-nav-card col-nav-prev" href="/flutter/setup/index.html">
+          <span class="col-nav-dir">← 上一篇 / Previous</span>
+          <span class="col-nav-title">在 Mac 上配置 Flutter：从检查 PATH 到构建第一个应用</span>
+        </a>
+      
+
+      
+        <a class="col-nav-card col-nav-next" href="/flutter/">
+          <span class="col-nav-dir">返回专栏总览 / Column Hub →</span>
+          <span class="col-nav-title">Flutter 专栏</span>
+        </a>
+      
+    </div>
+  </footer>
+</article>
+
+<script>
+(function() {
+  var root = document.getElementById('column-article-root');
+  if (!root) return;
+  var buttons = root.querySelectorAll('.lang-btn');
+  var storageKey = 'hzan_ai_lang_mode';
+
+  function applyMode(mode) {
+    if (mode !== 'both' && mode !== 'zh' && mode !== 'en') mode = 'both';
+    root.classList.remove('lang-mode-both', 'lang-mode-zh', 'lang-mode-en');
+    root.classList.add('lang-mode-' + mode);
+    buttons.forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+    });
+    try { localStorage.setItem(storageKey, mode); } catch (e) {}
+  }
+
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      applyMode(btn.getAttribute('data-mode'));
+    });
+  });
+
+  try {
+    var saved = localStorage.getItem(storageKey);
+    if (saved) applyMode(saved);
+  } catch (e) {}
+})();
+</script>
+
+    </div>
+    
+    <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy; 2026 Zan
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+         
+          <li><a href="/">Home</a></li>
+         
+          <li><a href="/columns/">Columns</a></li>
+         
+          <li><a href="/ai-tutorials/">AI Tutorials</a></li>
+         
+          <li><a href="/agent-playbook/">Agent Tips</a></li>
+         
+          <li><a href="/ai-news/">AI News</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a href="/about/">About</a></li>
+        
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
+<!-- styles -->
+<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="/lib/meslo-LG/styles.css">
+<link rel="stylesheet" href="/lib/justified-gallery/justifiedGallery.min.css">
+
+
+<!-- jquery -->
+<script src="/lib/jquery/jquery.min.js"></script>
+<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
+<script src="/js/main.js"></script>
+<!-- Google Analytics -->
+
+    <script type="text/javascript">
+        (function(i,s,o,g,r,a,m) {i['GoogleAnalyticsObject']=r;i[r]=i[r]||function() {
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        ga('create', 'UA-86660611-1', 'auto');
+        ga('send', 'pageview');
+    </script>
+
+<!-- Disqus Comments -->
+
+    <script type="text/javascript">
+        var disqus_shortname = 'huzan';
+
+        (function(){
+            var dsq = document.createElement('script');
+            dsq.type = 'text/javascript';
+            dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        }());
+    </script>
+
+
